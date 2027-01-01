@@ -1,0 +1,24 @@
+{
+	"name": "ls_azuresql_healthcare",
+	"properties": {
+		"description": "Linked service for azure sql",
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "bnpsqlserver.database.windows.net",
+			"database": "HealthCareDB",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Healthcareuser",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ls_keyvault_healthcare",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "SQLPassword"
+			}
+		}
+	}
+}
