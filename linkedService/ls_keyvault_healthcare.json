@@ -1,0 +1,11 @@
+{
+	"name": "ls_keyvault_healthcare",
+	"properties": {
+		"description": "Linked service for key valut to access storage credentials",
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://KeyValut-BNP-Healthcare.vault.azure.net/"
+		}
+	}
+}
