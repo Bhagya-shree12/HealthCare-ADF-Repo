@@ -1,0 +1,11 @@
+{
+	"name": "ls_adls_healthcare",
+	"properties": {
+		"description": "Link service for azure data storage adlsbnphealthcare container",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://adlsbnphealthcare.dfs.core.windows.net/"
+		}
+	}
+}
