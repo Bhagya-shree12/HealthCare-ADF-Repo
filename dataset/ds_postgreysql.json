@@ -1,0 +1,12 @@
+{
+	"name": "ds_postgreysql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_postgreysql_bnp",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2Table",
+		"schema": []
+	}
+}
