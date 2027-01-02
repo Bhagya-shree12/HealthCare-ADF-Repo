@@ -30,6 +30,25 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "IngestAllTables",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "ReadSourceTableListfromSQL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('ReadSourceTableListfromSQL').output.value",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
