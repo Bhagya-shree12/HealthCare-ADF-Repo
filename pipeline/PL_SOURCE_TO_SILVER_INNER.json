@@ -31,12 +31,34 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "setstarttime",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "starttime",
+					"value": {
+						"value": "@formatDateTime(utcNow(),'yyyy-MM-dd:hh-mm-ss')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
 				"type": "int",
 				"defaultValue": 1
+			}
+		},
+		"variables": {
+			"starttime": {
+				"type": "String"
 			}
 		},
 		"annotations": []
