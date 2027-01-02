@@ -1,0 +1,43 @@
+{
+	"name": "PL_Source_To_Silver_Main",
+	"properties": {
+		"activities": [
+			{
+				"name": "ReadSourceTableListfromSQL",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "select table_id from [ctrl].[table_config] where is_Active=1 and \nsource_system = '@{pipeline().parameters.Source_System}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "ds_sql",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			}
+		],
+		"parameters": {
+			"Source_System": {
+				"type": "string",
+				"defaultValue": "neon_postgres"
+			}
+		},
+		"annotations": []
+	}
+}
