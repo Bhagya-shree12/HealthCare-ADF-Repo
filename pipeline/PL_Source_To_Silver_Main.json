@@ -47,7 +47,23 @@
 					"items": {
 						"value": "@activity('ReadSourceTableListfromSQL').output.value",
 						"type": "Expression"
-					}
+					},
+					"activities": [
+						{
+							"name": "settableid",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "id",
+								"value": ""
+							}
+						}
+					]
 				}
 			}
 		],
@@ -55,6 +71,11 @@
 			"Source_System": {
 				"type": "string",
 				"defaultValue": "neon_postgres"
+			}
+		},
+		"variables": {
+			"id": {
+				"type": "Integer"
 			}
 		},
 		"annotations": []
